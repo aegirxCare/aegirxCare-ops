@@ -1,0 +1,10 @@
+{
+  "/sonar-api": {
+    "target": "https://sonarcloud.io",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/sonar-api": "/api"
+    }
+  }
+}

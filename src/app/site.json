@@ -1,0 +1,62 @@
+[
+  {
+    "id": "site_1",
+    "name": "version 1",
+    "statut": "En développement",
+    "sonarUrl": "https://sonarcloud.io",
+    "dependencies": [
+      {
+        "name": "aegirxCare",
+        "repoUrl": "https://github.com/aegirxCare/aegirxCare/tree/main",
+        "healthUrl": "http://localhost:8080/",
+        "sonarProjectKey": "aegirxCare_aegirxCare"
+      },
+      {
+        "name": "aegirxCare-hub",
+        "repoUrl": "https://github.com/aegirxCare/aegirxCare-hub/tree/main"
+      },
+      {
+        "name": "aegirxCare-pui",
+        "repoUrl": "https://github.com/aegirxCare/aegirxCare-pui/tree/main",
+        "healthUrl": "http://localhost:8080/actuator/health",
+        "sonarProjectKey": "aegirxCare_aegirxCare-pui"
+      },
+      {
+        "name": "aegirxCare-achats",
+        "repoUrl": "https://github.com/aegirxCare/aegirxCare-achats/tree/main",
+        "healthUrl": "http://localhost:8080/api/achats/health",
+        "sonarProjectKey": "aegirxCare_aegirxCare-achats"
+      },
+      {
+        "name": "aegirxCare-finances",
+        "repoUrl": "https://github.com/aegirxCare/aegirxCare-finances/tree/main",
+        "healthUrl": "http://localhost:8080/api/finances/health",
+        "sonarProjectKey": "aegirxCare_aegirxCare-finances"
+      },
+      {
+        "name": "aegirxCare-gmao",
+        "repoUrl": "https://github.com/aegirxCare/aegirxCare-gmao/tree/main",
+        "healthUrl": "http://localhost:8080/api/gmao/health",
+        "sonarProjectKey": "aegirxCare_aegirxCare-gmao"
+      },
+      {
+        "name": "aegirxCare-logistique",
+        "repoUrl": "https://github.com/aegirxCare/aegirxCare-logistique/tree/main",
+        "healthUrl": "http://localhost:8080/api/logistique/health",
+        "sonarProjectKey": "aegirxCare_aegirxCare-logistique"
+      },
+      {
+        "name": "aegirxCare-qualite",
+        "repoUrl": "https://github.com/aegirxCare/aegirxCare-qualite/tree/main",
+        "healthUrl": "http://localhost:8080/api/qualite/health",
+        "sonarProjectKey": "aegirxCare_aegirxCare-qualite"
+      },
+      {
+        "name": "aegirxCare-rh",
+        "repoUrl": "https://github.com/aegirxCare/aegirxCare-rh/tree/main",
+        "healthUrl": "http://localhost:8080/api/rh/health",
+        "sonarProjectKey": "aegirxCare_aegirxCare-rh"
+      }
+    ]
+  }
+]

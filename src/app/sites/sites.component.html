@@ -1,0 +1,69 @@
+<section class="mx-auto max-w-5xl">
+  <div class="flex flex-wrap items-stretch justify-center gap-5">
+    @for (site of sites(); track site.id) {
+      @let summary = getSummary(site.id);
+      <article
+        (click)="navigateToDetails(site.id)"
+        class="flex w-full sm:w-80 cursor-pointer flex-col justify-between gap-4 rounded-xl border border-zinc-200 bg-white p-4 shadow-xs transition-all hover:border-zinc-300 hover:shadow-sm"
+      >
+        <div class="flex flex-col items-center justify-center gap-2 py-6 text-center">
+          <span
+            class="rounded-md bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700 ring-1 ring-inset ring-sky-200"
+          >
+            {{ site.name }}
+          </span>
+          <span class="text-xs text-zinc-400">
+            {{ site.dependencies.length }} dépôts suivis
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 border-t border-zinc-100 pt-3">
+          <span
+            class="inline-flex items-center gap-1.5 rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700"
+          >
+            <span
+              class="h-1.5 w-1.5 shrink-0 rounded-full"
+              [class.bg-zinc-400]="summary.loading || summary.healthTotal === 0"
+              [class.bg-emerald-500]="!summary.loading && summary.healthTotal > 0 && summary.upCount === summary.healthTotal"
+              [class.bg-amber-500]="!summary.loading && summary.upCount > 0 && summary.upCount < summary.healthTotal"
+              [class.bg-rose-500]="!summary.loading && summary.healthTotal > 0 && summary.upCount === 0"
+            ></span>
+            @if (summary.loading) {
+              Health…
+            } @else {
+              Health {{ summary.upCount }}/{{ summary.healthTotal }}
+            }
+          </span>
+
+          <span
+            class="inline-flex items-center gap-1.5 rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700"
+          >
+            <span
+              class="h-1.5 w-1.5 shrink-0 rounded-full"
+              [class.bg-zinc-400]="summary.loading"
+              [class.bg-emerald-500]="!summary.loading && summary.sonarOkCount > 0 && summary.sonarErrorCount === 0"
+              [class.bg-rose-500]="!summary.loading && summary.sonarErrorCount > 0"
+              [class.bg-amber-500]="!summary.loading && summary.sonarOkCount === 0 && summary.sonarErrorCount === 0"
+            ></span>
+            @if (summary.loading) {
+              Sonar…
+            } @else if (summary.sonarErrorCount > 0) {
+              Sonar KO ({{ summary.sonarErrorCount }})
+            } @else if (summary.sonarOkCount > 0) {
+              Sonar {{ summary.sonarOkCount }}/{{ summary.sonarTotal }}
+            } @else {
+              Sonar N/A
+            }
+          </span>
+
+          <span
+            class="inline-flex items-center gap-1.5 rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700"
+          >
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
+            {{ site.statut }}
+          </span>
+        </div>
+      </article>
+    }
+  </div>
+</section>
